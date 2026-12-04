@@ -435,8 +435,11 @@
 
   /* ---------- entry ---------- */
 
-  const requested = new URLSearchParams(location.search).get("s");
-  history.replaceState(null, "", location.pathname);
+  // Deep links: questions.html#opening or #daily (?s= kept for old links).
+  const requested = location.hash.slice(1) || new URLSearchParams(location.search).get("s");
+  try {
+    history.replaceState(null, "", location.pathname);
+  } catch (_) {}
   renderMenu();
   if (requested === "opening" || requested === "daily") {
     const data = store.load();

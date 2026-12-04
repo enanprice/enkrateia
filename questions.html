@@ -4,32 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Practice · enkrateia</title>
-  <meta name="theme-color" content="#f2eee5">
+  <meta name="theme-color" content="#f5f2ec">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Ccircle cx='38' cy='20' r='16' fill='%232c5b48'/%3E%3Ccircle cx='26' cy='20' r='16' fill='none' stroke='%2315233b' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500&family=Alegreya+Sans:wght@400;500&family=EB+Garamond&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <header class="site-header">
     <div class="wrap">
-      <a class="wordmark" href="index.html">enkrateia</a>
+      <a class="brand" href="index.html" aria-label="enkrateia home">
+        <svg class="mark" width="36" height="22" viewBox="0 0 64 40" aria-hidden="true">
+          <circle cx="38" cy="20" r="16" fill="#2c5b48"/>
+          <circle cx="26" cy="20" r="16" fill="none" stroke="#15233b" stroke-width="3"/>
+        </svg>
+        <span>enkrateia</span>
+      </a>
       <nav class="site-nav" aria-label="Main">
-        <a href="index.html#purpose">Purpose</a>
         <a href="questions.html" aria-current="page">Practice</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap" id="app">
-    <noscript><p class="practice">The practice needs JavaScript to run the timer.</p></noscript>
+  <main id="app">
+    <noscript><p class="wrap practice">The practice needs JavaScript to run the timer.</p></noscript>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <span class="label">enkrateia</span>
-      <span class="label">Your answers stay on this device</span>
+      <span>enkrateia</span>
+      <span>Your answers stay on this device.</span>
     </div>
   </footer>
 

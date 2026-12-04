@@ -25,11 +25,15 @@ Then visit http://localhost:8000.
 ## How a session works
 
 - Every question gets 20 seconds. The clock is deadline-based, so switching tabs doesn't buy time.
-- Question types: `scale` (1–5), `choice` (tap one), `text` (one short line). Most are taps.
-- No back button. On timeout, whatever is on screen is saved, along with `timedOut: true`.
+- Every answer is typed. Questions are short and open, so a few words is enough.
+- No back button. On timeout, whatever has been typed is saved, along with `timedOut: true`.
 - Response time (`ms`) is stored for every answer.
-- **Opening**: 16 questions, taken once (can be retaken).
+- **Opening**: 14 questions, taken once (can be retaken).
 - **Daily**: a fixed start and end, three questions rotated from a pool (stable for a given date), plus a follow-up on the previous day's stated priority.
+
+## Colour
+
+Blue for the Opening (approach, reflection), green for the Daily (growth, mastery), amber only for actions and the last five seconds. No red. Colours are deep and muted because saturation drives arousal and brightness drives pleasantness. Reasoning and sources are at the top of `css/style.css`.
 
 ## Data
 
@@ -40,7 +44,7 @@ Everything is saved in `localStorage` under `enkrateia.v1`:
   opening: { completedAt, answers: [...] },
   daily: { "2026-12-04": { completedAt, answers: [...] } }
 }
-// answer: { id, label, type, prompt, value, ends, ms, timedOut, lens }
+// answer: { id, label, prompt, value, ms, timedOut, lens }
 ```
 
 Nothing leaves the device yet.

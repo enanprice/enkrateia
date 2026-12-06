@@ -1,0 +1,148 @@
+/* enkrateia
+ *
+ * Colour (carried over from the prototype; reasoning in ../../css/style.css at the repo root):
+ *   Blue  = FAST, the reactive self.   Green = SLOW, the considered self.
+ *   Amber = actions and the last seconds of the clock only. No red.
+ * Neither mode is privileged, so neither colour is "good" or "bad".
+ */
+
+:root {
+  --blue: #1f3b63;
+  --green: #2c5b48;
+  --amber: #e9a944;
+  --amber-deep: #d4922f;
+  --paper: #f5f2ec;
+  --ink: #15233b;
+  --muted: #5d6676;
+  --line: #d6d2c8;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
+  line-height: 1.5;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+body:has(.stage) { overflow: hidden; }
+
+::selection { background: var(--amber); color: var(--ink); }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+h1, h2, h3 { font-family: var(--font-display), Georgia, serif; font-weight: 500; margin: 0; line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; }
+p { margin: 0; }
+
+.wrap { max-width: 76rem; margin: 0 auto; padding: 0 var(--gutter); }
+.label { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* Header / footer */
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; }
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+.brand span { font-family: var(--font-display), Georgia, serif; font-size: 1.45rem; font-weight: 500; }
+.site-nav a { text-decoration: none; font-weight: 500; }
+.site-nav a:hover { text-decoration: underline; }
+.site-footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 3rem 2.5rem; color: var(--muted); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font: inherit; font-weight: 500;
+  padding: 0.85rem 1.6rem; min-height: 44px;
+  border: 0; border-radius: 999px;
+  background: var(--amber); color: var(--ink);
+  text-decoration: none; cursor: pointer;
+  transition: background-color 120ms;
+}
+.btn:hover { background: var(--amber-deep); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.text-btn { font: inherit; background: none; border: 0; padding: 0; color: inherit; opacity: 0.75; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.text-btn:hover { opacity: 1; }
+
+/* Home */
+.hero { background: var(--blue); color: var(--paper); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 3rem; padding-block: clamp(4rem, 10vw, 8rem); }
+.greek { font-family: var(--font-greek), Georgia, serif; font-size: 1.25rem; color: var(--amber); margin-bottom: 1.5rem; }
+.greek em { color: var(--paper); opacity: 0.7; }
+.hero h1 { font-size: clamp(2.8rem, 1.4rem + 5vw, 5.5rem); margin-bottom: 2.5rem; max-width: 12ch; }
+.hero-art { justify-self: end; width: min(100%, 26rem); }
+.hero-art svg { width: 100%; height: auto; display: block; }
+.hero-art .captions { display: flex; justify-content: space-between; margin-top: 1rem; padding: 0 12%; opacity: 0.75; }
+
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding-top: 1rem; }
+.tile { display: flex; flex-direction: column; min-height: 15rem; padding: 1.75rem; border-radius: 4px; }
+.tile h2 { font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem); margin: 0.75rem 0 0.5rem; }
+.tile p { font-size: 1.1rem; }
+.tile--blue { background: var(--blue); color: var(--paper); }
+.tile--green { background: var(--green); color: var(--paper); }
+.tile--amber { background: var(--amber); color: var(--ink); }
+
+/* Full-screen session layer */
+.stage { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; color: var(--paper); background: var(--c); padding: 0 var(--gutter); overflow-y: auto; }
+.stage--fast { --c: var(--blue); }
+.stage--slow { --c: var(--green); }
+.stage--support { --c: var(--paper); color: var(--ink); }
+.stage-inner { width: 100%; max-width: 52rem; margin: 0 auto; flex: 1; display: flex; flex-direction: column; }
+.stage-top { display: flex; justify-content: space-between; align-items: center; padding-top: 1.75rem; }
+.stage-top .label { opacity: 0.75; }
+.stage-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 2.5rem; }
+.stage h1 { font-size: clamp(3rem, 2rem + 5vw, 6rem); margin-bottom: 1.5rem; }
+.stage .lede { font-size: 1.25rem; max-width: 34rem; margin-bottom: 2.5rem; opacity: 0.9; }
+
+.rules { list-style: none; padding: 0; margin: 0 0 2.75rem; font-size: 1.25rem; }
+.rules li { padding: 0.35rem 0; }
+.rules li::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); margin-right: 0.85rem; vertical-align: 0.15em; }
+
+.timer { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: rgba(245, 242, 236, 0.16); }
+.timer-bar { height: 100%; background: var(--paper); transform-origin: left center; will-change: transform; }
+.timer.is-urgent .timer-bar { background: var(--amber); }
+
+.q-label { color: var(--amber); margin-bottom: 1rem; }
+.prompt { font-size: clamp(2rem, 1.3rem + 3vw, 3.6rem); line-height: 1.1; margin-bottom: 2.5rem; max-width: 20ch; min-height: 1.1em; }
+.prompt.enter { animation: enter 280ms ease-out both; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.answer {
+  display: block; width: 100%;
+  font: inherit; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem); line-height: 1.35;
+  color: var(--paper); caret-color: var(--amber);
+  background: transparent; border: 0; border-bottom: 2px solid rgba(245, 242, 236, 0.45);
+  padding: 0.5rem 0; resize: none; border-radius: 0;
+}
+.answer::placeholder { color: var(--paper); opacity: 0.4; }
+.answer:focus { outline: none; border-bottom-color: var(--amber); }
+
+.stage-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding-bottom: 1.75rem; }
+.stage-foot .hint { opacity: 0.6; }
+.secs { font-family: var(--font-display), Georgia, serif; font-size: clamp(5rem, 3rem + 7vw, 9rem); line-height: 0.8; font-variant-numeric: tabular-nums lining-nums; min-width: 2ch; text-align: right; }
+.secs.is-urgent { color: var(--amber); }
+
+/* Kept focusable but out of sight between questions. */
+.parked { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+
+/* Support */
+.support h1 { color: var(--green); }
+.support-list { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 0.75rem; max-width: 40rem; }
+.support-list li { background: #fff; border-radius: 4px; padding: 1rem 1.25rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.support-list b { font-weight: 500; }
+.support-list a { font-weight: 500; white-space: nowrap; }
+.support .region { color: var(--muted); margin: 1.5rem 0 0.5rem; }
+.support .emergency { font-size: 1.15rem; margin-bottom: 1.5rem; }
+
+@media (max-width: 800px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .hero-art { justify-self: start; width: min(100%, 18rem); }
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .tile { min-height: 11rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prompt.enter { animation: none; }
+}

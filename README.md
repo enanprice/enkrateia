@@ -1,5 +1,7 @@
 # enkrateia
 
+> **The app is being rebuilt in [`app/`](app/)** (Next.js + Postgres, fast/slow answers with LLM comparison). The static prototype below stays until the new app replaces it.
+
 A self-mastery practice built on simple, timed questions. The questions are plain and quick to answer; the depth comes afterwards, when each answer is shown next to the philosophical or psychological idea behind it.
 
 ## Run it

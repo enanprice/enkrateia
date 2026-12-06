@@ -4,8 +4,9 @@
  * answered in a few words inside twenty seconds, with nothing to choose
  * from and so nothing to anchor on.
  *
- * `lens` is the idea behind each question. It is never shown while
- * answering; it appears afterwards, next to what the person wrote.
+ * `lens` is the idea behind each question. `note` is shown afterwards,
+ * next to what the person wrote; `source` is for reference only and is
+ * never displayed.
  */
 
 window.ENK_QUESTIONS = (function () {
@@ -66,7 +67,7 @@ window.ENK_QUESTIONS = (function () {
       id: "o-discipline", label: "Values",
       prompt: "Discipline means…",
       hint: "Finish the sentence",
-      lens: { source: "Epictetus", note: "“No one is free who is not master of himself.” Is discipline a cage to you, or a capability?" },
+      lens: { source: "Epictetus", note: "How you finish this shows whether self-control feels like a cage to you, or a capability." },
     },
     {
       id: "o-gap", label: "Honesty",
@@ -137,7 +138,7 @@ window.ENK_QUESTIONS = (function () {
     {
       id: "d-skin", label: "Judgement",
       prompt: "What got under your skin yesterday?",
-      lens: { source: "Epictetus · Enchiridion 5", note: "“It is not things that disturb us, but our judgements about things.”" },
+      lens: { source: "Epictetus · Enchiridion 5", note: "What happens rarely bothers us as much as the story we tell ourselves about it." },
     },
     {
       id: "d-unsaid", label: "Authenticity",

@@ -419,7 +419,7 @@
                 el("span", { class: "t" }, a.timedOut ? "time up" : `${(a.ms / 1000).toFixed(1)}s`)
               ),
               el("p", { class: "a" + (a.value ? "" : " is-blank") }, a.value || "No answer"),
-              a.lens ? el("div", { class: "lens" }, el("b", {}, a.lens.source), el("p", {}, a.lens.note)) : null
+              a.lens ? el("div", { class: "lens" }, el("b", {}, "Why we ask"), el("p", {}, a.lens.note)) : null
             )
           )
         ),
